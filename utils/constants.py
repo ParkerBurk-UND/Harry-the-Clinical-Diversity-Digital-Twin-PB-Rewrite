@@ -68,7 +68,17 @@ EXCLUSION_OPTIONS = [
 CONDITION_OPTIONS = [
     {"text": "Hypertension", "Percent_DP": {}},
     {"text": "Diabetes Mellitus Type 1", "Percent_DP": {}},
-    {"text": "Diabetes Mellitus Type 2", "Percent_DP": {}},
+    {"text": "Diabetes Mellitus Type 2", "Percent_DP": {
+        "white_pct": 0.679, ## KFF Data https://www.kff.org/state-health-policy-data/state-indicator/adults-who-report-ever-being-told-by-a-doctor-that-they-have-diabetes-by-race-ethnicity/?currentTimeframe=0&sortModel=%7B%22colId%22:%22Location%22,%22sort%22:%22asc%22%7D
+        "black_pct": 0.230,
+        "asian_pct": 0.068,
+        "aian_pct":  0.023,
+            
+        "female_pct": 0.506, ## KFF Data https://www.kff.org/state-health-policy-data/state-indicator/adults-who-report-ever-being-told-by-a-doctor-that-they-have-diabetes-by-sex/?currentTimeframe=0&sortModel=%7B%22colId%22:%22Location%22,%22sort%22:%22asc%22%7D
+        "male_pct":   0.494,
+            
+        "age65_pct":  0.180, 
+    }},
     {"text": "Obesity", "Percent_DP": {
         "white_pct": 0.324, ## KFF Data https://www.kff.org/state-health-policy-data/state-indicator/adult-obesity-by-re/?currentTimeframe=0&sortModel=%7B%22colId%22:%22Location%22,%22sort%22:%22asc%22%7D
         "black_pct": 0.418,
@@ -87,7 +97,17 @@ CONDITION_OPTIONS = [
     {"text": "Stroke", "Percent_DP": {}},
     {"text": "Chronic Kidney Disease", "Percent_DP": {}},
     {"text": "COPD", "Percent_DP": {}},
-    {"text": "Asthma", "Percent_DP": {}},
+    {"text": "Asthma", "Percent_DP": {
+        "white_pct": 0.679, ## KFF Data https://www.kff.org/state-health-policy-data/state-indicator/adults-who-report-ever-being-told-by-a-doctor-that-they-have-diabetes-by-race-ethnicity/?currentTimeframe=0&sortModel=%7B%22colId%22:%22Location%22,%22sort%22:%22asc%22%7D
+        "black_pct": 0.230,
+        "asian_pct": 0.068,
+        "aian_pct":  0.023,
+            
+        "female_pct": 0.506, ## KFF Data https://www.kff.org/state-health-policy-data/state-indicator/adults-who-report-ever-being-told-by-a-doctor-that-they-have-diabetes-by-sex/?currentTimeframe=0&sortModel=%7B%22colId%22:%22Location%22,%22sort%22:%22asc%22%7D
+        "male_pct":   0.494,
+            
+        "age65_pct":  0.180,
+    }},
     {"text": "Allergic Diseases", "Percent_DP": {}},
     {"text": "Cancer", "Percent_DP": {}},
     {"text": "Breast Cancer", "Percent_DP": {}},
@@ -102,7 +122,17 @@ CONDITION_OPTIONS = [
     {"text": "Anxiety Disorders", "Percent_DP": {}},
     {"text": "Bipolar Disorder", "Percent_DP": {}},
     {"text": "Schizophrenia", "Percent_DP": {}},
-    {"text": "Arthritis", "Percent_DP": {}},
+    {"text": "Arthritis", "Percent_DP": {
+        "white_pct": 0.792, ## KFF Data https://www.kff.org/state-health-policy-data/state-indicator/adults-who-report-having-arthritis-by-race-ethnicity/?currentTimeframe=0&sortModel=%7B%22colId%22:%22Location%22,%22sort%22:%22asc%22%7D
+        "black_pct": 0.156,
+        "asian_pct": 0.034,
+        "aian_pct":  0.017,
+            
+        "female_pct": 0.597, ## KFF Data https://www.kff.org/state-health-policy-data/state-indicator/adults-who-report-arthritis-by-sex/?currentTimeframe=0&sortModel=%7B%22colId%22:%22Location%22,%22sort%22:%22asc%22%7D
+        "male_pct":   0.403,
+            
+         "age65_pct":  0.180,
+    }},
     {"text": "Osteoporosis", "Percent_DP": {}},
     {"text": "Autoimmune Diseases", "Percent_DP": {}},
     {"text": "Liver Diseases", "Percent_DP": {}},
