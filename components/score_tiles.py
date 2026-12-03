@@ -7,6 +7,8 @@ import streamlit as st
 from utils.constants import DISPLAY_LABELS
 
 def label_domain(score, max_score):
+    if max_score <= 0:
+        return "Unavailable", "metric-poor"
     pct = score / max_score
     if pct >= 0.80:
         return "Good", "metric-good"
@@ -23,34 +25,41 @@ def render_score_tiles(total_score, breakdown, ood_score=None, is_ood=False):
     sex_score  = breakdown[breakdown["domain"]=="sex"]["score"].sum()
     age_score  = breakdown[breakdown["domain"]=="age"]["score"].sum()
 
-    total_label, total_style = label_domain(total_score, 21)
-    race_label, race_style   = label_domain(race_score, 12)
-    sex_label, sex_style     = label_domain(sex_score, 6)
-    age_label, age_style     = label_domain(age_score, 3)
+    max_scores = {
+        "race": int((breakdown[breakdown["domain"] == "race"]).shape[0] * 3),
+        "sex": int((breakdown[breakdown["domain"] == "sex"]).shape[0] * 3),
+        "age": int((breakdown[breakdown["domain"] == "age"]).shape[0] * 3),
+    }
+    total_max = sum(max_scores.values())
+
+    total_label, total_style = label_domain(total_score, total_max)
+    race_label, race_style   = label_domain(race_score, max_scores["race"])
+    sex_label, sex_style     = label_domain(sex_score, max_scores["sex"])
+    age_label, age_style     = label_domain(age_score, max_scores["age"])
 
     c1, c2, c3, c4 = st.columns(4)
     with c1:
         st.markdown(
             f'<div class="{total_style}"><strong>Total Score:</strong> '
-            f'{total_score:.1f} / 21<br><em>{total_label}</em></div>',
+            f'{total_score:.1f} / {total_max}<br><em>{total_label}</em></div>',
             unsafe_allow_html=True,
         )
     with c2:
         st.markdown(
             f'<div class="{race_style}"><strong>Race:</strong> '
-            f'{race_score:.1f} / 12<br><em>{race_label}</em></div>',
+            f'{race_score:.1f} / {max_scores["race"]}<br><em>{race_label}</em></div>',
             unsafe_allow_html=True,
         )
     with c3:
         st.markdown(
             f'<div class="{sex_style}"><strong>Sex:</strong> '
-            f'{sex_score:.1f} / 6<br><em>{sex_label}</em></div>',
+            f'{sex_score:.1f} / {max_scores["sex"]}<br><em>{sex_label}</em></div>',
             unsafe_allow_html=True,
         )
     with c4:
         st.markdown(
             f'<div class="{age_style}"><strong>Age:</strong> '
-            f'{age_score:.1f} / 3<br><em>{age_label}</em></div>',
+            f'{age_score:.1f} / {max_scores["age"]}<br><em>{age_label}</em></div>',
             unsafe_allow_html=True,
         )
 

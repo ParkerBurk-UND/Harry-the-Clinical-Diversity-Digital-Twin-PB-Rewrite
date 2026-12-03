@@ -134,18 +134,22 @@ if page == "Main":
             condition_reference = condition.get("Percent_DP", {})
             st.subheader(f"{condition_name} Diversity Scorecard")
 
-            reference_is_complete = isinstance(condition_reference, dict) and all(
-                key in condition_reference
-                and isinstance(condition_reference[key], (int, float))
-                and np.isfinite(condition_reference[key])
-                and 0 <= condition_reference[key] <= 1
+            missing_prevalence = [
+                DISPLAY_LABELS[key].removesuffix(" (%)")
                 for key in CATEGORY_ORDER
-            )
-            if not reference_is_complete:
-                st.info(
-                    "Data based on disease prevalence is not available right now."
+                if not (
+                    key in condition_reference
+                    and not isinstance(condition_reference[key], bool)
+                    and isinstance(condition_reference[key], (int, float))
+                    and np.isfinite(condition_reference[key])
+                    and 0 <= condition_reference[key] <= 1
                 )
-                continue
+            ]
+            if missing_prevalence:
+                st.info(
+                    f"Prevalence data based on {', '.join(missing_prevalence)} "
+                    f"for {condition_name} is not available at this time."
+                )
 
             condition_score, condition_breakdown = compute_icer_score(
                 preds,
@@ -167,7 +171,8 @@ if page == "Main":
         bandit_actions = bandit_optimize(payload, preds_with_score)
 
         st.subheader("Recommended Actions")
-        st.write(nf_actions + bandit_actions)
+        for action in nf_actions + bandit_actions:
+            st.write(f"• {action}")
         st.caption(f"Policy layer version: {nf_version}")
 
         # -------------------------
@@ -254,7 +259,8 @@ if page == "Report":
         combined_actions.append(bandit_actions)
 
     if combined_actions:
-        st.write(combined_actions)
+        for action in combined_actions:
+            st.write(f"• {action}")
     else:
         st.info("No recommended actions available.")
 

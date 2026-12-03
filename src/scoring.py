@@ -26,6 +26,7 @@
 # ============================================================
 
 import pandas as pd
+import numpy as np
 
 from .scoring_constants import (
     DISEASE_PREVALENCE,
@@ -60,6 +61,16 @@ def score_pdrr(pdr):
         return 0
 
 
+def _is_valid_reference(value):
+    """Return whether a reference is usable for scoring."""
+    return (
+        not isinstance(value, bool)
+        and isinstance(value, (int, float, np.integer, np.floating))
+        and np.isfinite(value)
+        and 0 <= value <= 1
+    )
+
+
 # ============================================================
 # MAIN ICER-STYLE 21-POINT SCORING (12 race, 6 sex, 3 age)
 # ============================================================
@@ -90,7 +101,10 @@ def compute_icer_score(
 
     for key in RACE_GROUPS:
         trial_val = preds.get(key)
-        denom = reference[key]
+        denom = reference.get(key)
+
+        if not _is_valid_reference(denom):
+            continue
 
         # ---- BUGFIX ----
         if trial_val is None or denom <= 0:
@@ -116,7 +130,10 @@ def compute_icer_score(
         if burden_override is not None and key in burden_override:
             denom = burden_override[key]
         else:
-            denom = reference[key]
+            denom = reference.get(key)
+
+        if not _is_valid_reference(denom):
+            continue
 
         # ---- BUGFIX ----
         if trial_val is None or denom <= 0:
@@ -138,7 +155,10 @@ def compute_icer_score(
 
     for key in AGE_GROUPS:
         trial_val = preds.get(key)
-        denom = reference[key]
+        denom = reference.get(key)
+
+        if not _is_valid_reference(denom):
+            continue
 
         # ---- BUGFIX ----
         if trial_val is None or denom <= 0:
