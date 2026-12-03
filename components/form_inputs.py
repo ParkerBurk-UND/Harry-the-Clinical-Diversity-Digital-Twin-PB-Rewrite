@@ -246,6 +246,10 @@ def render_form_and_collect_inputs():
         "num_sites":          num_sites,
         "planned_enrollment": planned_enrollment,
     }
-    st.session_state["form_values"] = submitted_values
+    # Queue the submission for the main page, then reset and rerun so the form
+    # visibly returns to its defaults immediately after the button is clicked.
+    st.session_state["pending_inputs"] = submitted_values
+    st.session_state["form_values"] = dict(_DEFAULTS)
+    st.rerun()
 
     return submitted_values

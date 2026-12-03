@@ -79,6 +79,8 @@ page = st.sidebar.radio("Navigation", ["Main", "Report"])
 if page == "Main":
 
     inputs = render_form_and_collect_inputs()
+    if inputs is None:
+        inputs = st.session_state.pop("pending_inputs", None)
 
     if inputs is not None:
 
