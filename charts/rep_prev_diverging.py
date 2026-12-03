@@ -3,6 +3,7 @@
 # CLEAN, SORTED, DASHBOARD-READY
 # ============================================================
 import plotly.graph_objects as go
+import numpy as np
 from utils.constants import DISPLAY_LABELS
 
 # Order for visualization (used as filter, not final order)
@@ -32,7 +33,13 @@ def make_rep_prev_diverging(preds_frac: dict, population_ref: dict):
     for g in ORDERED_GROUPS:
         pred = preds_frac.get(g)
         ref  = population_ref.get(g)
-        if pred is None or ref is None:
+        if (
+            pred is None
+            or isinstance(ref, bool)
+            or not isinstance(ref, (int, float))
+            or not np.isfinite(ref)
+            or not 0 <= ref <= 1
+        ):
             continue
         delta_pp = (pred - ref) * 100
         rows.append(

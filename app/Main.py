@@ -156,6 +156,37 @@ if page == "Main":
                 reference_override=condition_reference,
             )
             render_score_tiles(condition_score, condition_breakdown)
+
+            if missing_prevalence:
+                available_reference = {
+                    key: value
+                    for key, value in condition_reference.items()
+                    if key in CATEGORY_ORDER
+                    and not isinstance(value, bool)
+                    and isinstance(value, (int, float))
+                    and np.isfinite(value)
+                    and 0 <= value <= 1
+                }
+            else:
+                available_reference = condition_reference
+
+            if available_reference:
+                condition_rep_prev_fig = make_rep_prev_diverging(
+                    preds,
+                    available_reference,
+                )
+                st.plotly_chart(
+                    condition_rep_prev_fig,
+                    use_container_width=True,
+                )
+
+            if not condition_breakdown.empty:
+                condition_pdrr_fig = make_pdrr_bar_chart(condition_breakdown)
+                st.plotly_chart(
+                    condition_pdrr_fig,
+                    use_container_width=True,
+                )
+
             render_breakdown_table(
                 condition_breakdown,
                 download_key=f"condition_breakdown_{condition_name}",
